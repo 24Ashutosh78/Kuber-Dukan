@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: kuber-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-kuber}
+      POSTGRES_USER: ${POSTGRES_USER:-kuber}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kuber_dev_password}
+    volumes:
+      - kuber_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-kuber} -d ${POSTGRES_DB:-kuber}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+    container_name: kuber-backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-kuber}:${POSTGRES_PASSWORD:-kuber_dev_password}@db:5432/${POSTGRES_DB:-kuber}
+      CORS_ORIGINS: http://localhost:8080
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: kuber-frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+volumes:
+  kuber_postgres_data:
