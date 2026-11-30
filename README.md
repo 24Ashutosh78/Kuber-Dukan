@@ -13,7 +13,7 @@ is not included.
 You need Docker Desktop (or Docker Engine with Compose) and Git.
 
 ```bash
-git clone https://github.com/24Ashutosh78/Kuber.git
+https://github.com/24Ashutosh78/Kuber-Dukan
 cd Kuber
 docker compose up --build
 ```
@@ -113,7 +113,7 @@ Nothing in a draft changes inventory until you confirm.
 
 ---
 
-# Festival Marketing Studio
+# Festival Marketing Studio 
 
 **Festival Marketing Studio** is an AI-powered, multi-business marketing automation platform designed for local kirana and retail stores (e.g. *Sharma Sweets* in Dhanbad). It produces complete festival marketing campaigns using open-source AI models, local inference, and zero-cost mock providers.
 
@@ -163,35 +163,6 @@ Nothing in a draft changes inventory until you confirm.
    - `meta_mcp_server.py`: Organic Instagram/Facebook posting and PAUSED Meta ad draft creation.
 
 ---
-
-## Configuration & Environment Variables
-
-Create a `.env` file from `.env.example`:
-
-```bash
-# AI Model Providers (Defaults run 100% free with local mock)
-TEXT_PROVIDER=mock          # Options: mock | ollama | huggingface
-IMAGE_PROVIDER=mock         # Options: mock | huggingface | comfyui
-
-# Hugging Face Endpoints (Optional)
-HF_API_TOKEN=
-HF_TEXT_MODEL_URL=https://api-inference.huggingface.co/models/Qwen/Qwen2.5-72B-Instruct
-HF_IMAGE_MODEL_URL=https://api-inference.huggingface.co/models/black-forest-labs/FLUX.1-schnell
-
-# Ollama Local (Optional)
-OLLAMA_BASE_URL=http://localhost:11434
-OLLAMA_MODEL=qwen2.5:7b-instruct
-
-# Meta & WhatsApp Cloud APIs (Optional)
-META_APP_ID=
-META_APP_SECRET=
-WHATSAPP_PHONE_NUMBER_ID=
-WHATSAPP_ACCESS_TOKEN=
-
-# Google Business Profile (Optional)
-GOOGLE_CLIENT_ID=
-GOOGLE_CLIENT_SECRET=
-```
 
 **Restock recommendations** list products at or below their minimum, or requested repeatedly while unavailable
 (two or more recorded requests), with a suggested quantity.
@@ -271,16 +242,4 @@ docker-compose.yml                 db (Postgres 16), backend (FastAPI), frontend
 - Offline Pending Sync drafts
 - Runs from one Docker command with no keys
 
-## Known limits
-
-- The interpreter is rule-based. It is predictable, but it can miss phrasing it has not seen.
-- Speech recognition works in Chrome-based browsers and depends on Google's browser service and wispr dictation mode.
-
-
-## Troubleshooting
-
-- **Microphone does nothing:** use Chrome or Edge on `localhost`, allow microphone access, or type or dictate into the box.
-- **Port already in use:** change `8080` or `8000` in `docker-compose.yml`.
-- **Backend not connecting:** run `docker compose logs backend`. The app waits for the database to be healthy.
-- **Slow first build:** the base images download once. Later builds reuse the cache.
 
