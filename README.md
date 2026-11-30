@@ -13,7 +13,7 @@ is not included.
 You need Docker Desktop (or Docker Engine with Compose) and Git.
 
 ```bash
-https://github.com/24Ashutosh78/Kuber-Dukan
+https://github.com/24Ashutosh78/Kuber-Dukan.git
 cd Kuber
 docker compose up --build
 ```
