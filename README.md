@@ -57,7 +57,7 @@ docker compose down -v     # stop and delete the database volume (resets all dat
 | Stock out | `paav kilo dal aur aadha kilo chawal` | Dal 0.25 kg, Rice 0.5 kg |
 | Stock out | `डेढ़ किलो चीनी` | Sugar 1.5 kg (Devanagari works) |
 
-Prices are not tracked. If you speak one (for example "16 rupaye kilo"), it can appear as an extra row to remove.
+
 
 ## Voice and text input
 
